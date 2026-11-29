@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 上の行は「これはXMLファイルです」という宣言（必ず1行目に書く） -->
+
+<!-- PHPUnit全体の設定
+     bootstrap：テストの実行前に読み込むファイル。Composerが作るクラスの自動読み込みを有効にする
+     colors：結果の表示に色を付ける（成功=緑、失敗=赤） -->
+<phpunit bootstrap="vendor/autoload.php" colors="true">
+
+  <!-- テストグループ（テストスイート）の一覧 -->
+  <testsuites>
+
+    <!-- 「unit」という名前のグループ。実行時に --testsuite unit で指定できる -->
+    <testsuite name="unit">
+      <!-- このグループに含めるテストの置き場所 -->
+      <directory>tests/Unit</directory>
+    </testsuite>
+
+  </testsuites>
+</phpunit>
