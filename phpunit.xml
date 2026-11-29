@@ -9,7 +9,7 @@
   <!-- テストグループ（テストスイート）の一覧 -->
   <testsuites>
 
-    <!-- 「unit」という名前のグループ。実行時に --testsuite unit で指定できる -->
+    <!-- 「unit」という名前のグループ。実行時に testsuite オプションで指定できる -->
     <testsuite name="unit">
       <!-- このグループに含めるテストの置き場所 -->
       <directory>tests/Unit</directory>
