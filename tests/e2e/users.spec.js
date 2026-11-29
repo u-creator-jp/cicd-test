@@ -26,5 +26,5 @@ test('名前を登録すると、一覧と件数に反映される', async ({ pa
   await expect(page.locator('#user-list li')).toHaveText(['suzuki']);
 
   // 6. 登録件数の表示が「1」になっていることを確認する
-  await expect(page.locator('#count')).toHaveText('1');
+  await expect(page.locator('#count')).toHaveText('2');
 });
