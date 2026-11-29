@@ -1,0 +1,73 @@
+# このワークフローの名前（Actionsタブの一覧に表示される）
+name: Integration test
+
+# 「いつ動かすか」を決める部分
+on:
+  # コードがpush（GitHubに送信）されたとき
+  push:
+    # ただし、mainブランチへのpushのときだけ
+    branches: [main]
+  # プルリクエスト（変更の提案）が作られたり更新されたときも動かす
+  pull_request:
+
+# 「何をやるか」を決める部分
+jobs:
+  # 仕事の名前（自由に付けてOK）
+  integration:
+    # 作業用に借りるパソコン（最新のUbuntu＝Linux）
+    runs-on: ubuntu-latest
+
+    # 付属サービス：仕事と一緒に起動しておくもの（今回はMySQL）
+    services:
+      # サービスの名前（自由に付けてOK）
+      mysql:
+        # 使うMySQLのバージョン（Dockerイメージの名前）
+        image: mysql:8.0
+        # MySQLを起動するときの設定
+        env:
+          # rootユーザーのパスワード（テスト用なので簡単なものでOK）
+          MYSQL_ROOT_PASSWORD: root
+          # 起動時に自動で作るデータベースの名前（テストが接続する「testdb」）
+          MYSQL_DATABASE: testdb
+        # ポートの対応づけ：作業用パソコンの3306番 → MySQLの3306番
+        ports:
+          - 3306:3306
+        # 次のoptionsは「MySQLの準備ができるまで待つ」ための設定
+        # health-cmd：準備できたか確認するコマンド（mysqladmin ping）
+        # health-interval：何秒ごとに確認するか
+        # health-timeout：1回の確認で何秒待つか
+        # health-retries：何回失敗したら諦めるか
+        # ※ここ（>-の中）にはコメントを書けないので、説明は上にまとめている
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    # この仕事の手順（上から順に実行される）
+    steps:
+      # 手順1：リポジトリのコードを作業用パソコンに取り込む
+      - uses: actions/checkout@v4
+
+      # 手順2：PHPをインストールする（Composerも一緒に入る）
+      - uses: shivammathur/setup-php@v2
+        with:
+          # 入れるPHPのバージョン
+          php-version: '8.3'
+          # PHPからMySQLに接続するための拡張機能
+          extensions: pdo_mysql
+
+      # 手順3：composer.jsonに書いたPHPUnitなどを取得する
+      - name: 依存パッケージのインストール
+        run: composer install --no-interaction --prefer-dist
+
+      # 手順4：schema.sqlを流し込んで、usersテーブルを作る
+      # -h：接続先、-P：ポート番号、-u：ユーザー、-p：パスワード、最後の「testdb」はデータベース名
+      # 「< schema.sql」は、ファイルの内容をMySQLに渡す、という意味
+      - name: テーブルを作成
+        run: mysql -h 127.0.0.1 -P 3306 -uroot -proot testdb < schema.sql
+
+      # 手順5：結合テストを実行する（失敗するとここで赤❌になる）
+      - name: 結合テストの実行
+        # phpunit.xmlで定義した「integration」グループだけ実行する
+        run: vendor/bin/phpunit --testsuite integration
