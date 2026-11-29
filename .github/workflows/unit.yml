@@ -1,0 +1,39 @@
+# このワークフローの名前（Actionsタブの一覧に表示される）
+name: Unit test
+
+# 「いつ動かすか」を決める部分
+on:
+  # コードがpush（GitHubに送信）されたとき
+  push:
+    # ただし、mainブランチへのpushのときだけ
+    branches: [main]
+  # プルリクエスト（変更の提案）が作られたり更新されたときも動かす
+  pull_request:
+
+# 「何をやるか」を決める部分
+jobs:
+  # 仕事の名前（自由に付けてOK）
+  unit:
+    # 作業用に借りるパソコン（最新のUbuntu＝Linux）
+    runs-on: ubuntu-latest
+    # この仕事の手順（上から順に実行される）
+    steps:
+      # 手順1：リポジトリのコードを作業用パソコンに取り込む
+      - uses: actions/checkout@v4
+
+      # 手順2：PHPをインストールする（Composerも一緒に入る）
+      - uses: shivammathur/setup-php@v2
+        with:
+          # 入れるPHPのバージョン
+          php-version: '8.3'
+
+      # 手順3：composer.jsonに書いたPHPUnitなどを取得する
+      - name: 依存パッケージのインストール
+        # --no-interaction：途中で質問されても止まらない
+        # --prefer-dist：圧縮済みのパッケージを使って速くする
+        run: composer install --no-interaction --prefer-dist
+
+      # 手順4：テストを実行する（失敗するとここで赤❌になる）
+      - name: 単体テストの実行
+        # phpunit.xmlで定義した「unit」というテストグループだけ実行する
+        run: vendor/bin/phpunit --testsuite unit
