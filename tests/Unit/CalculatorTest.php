@@ -19,7 +19,7 @@ class CalculatorTest extends TestCase
         // assertSame(期待する値, 実際の値)：2つが同じかを確認する
         // 1000円 + 税10% = 1100円 になるはず
         // 違っていたら、ここでテストが失敗する
-        $this->assertSame(1100, $calculator->addTax(1000));
+        $this->assertSame(9999, $calculator->addTax(1000));
     }
 
     // テスト2：税率を指定したとき（8%）に、正しい税込価格が返るか
