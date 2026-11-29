@@ -1,0 +1,22 @@
+# このワークフローの名前（Actionsタブの一覧に表示される）
+name: Hello
+
+# 「いつ動かすか」を決める部分
+on:
+  # コードがpush（GitHubに送信）されたとき
+  push:
+    # ただし、mainブランチへのpushのときだけ
+    branches: [main]
+
+# 「何をやるか」を決める部分（仕事＝jobの一覧）
+jobs:
+  # 仕事の名前（自由に付けてOK）
+  hello:
+    # 作業用に借りるパソコン（最新のUbuntu＝Linux）
+    runs-on: ubuntu-latest
+    # この仕事の手順（上から順に実行される）
+    steps:
+      # 手順1：リポジトリのコードを作業用パソコンに取り込む
+      - uses: actions/checkout@v4
+      # 手順2：画面に「Hello, CI!」と表示する
+      - run: echo "Hello, CI!"
