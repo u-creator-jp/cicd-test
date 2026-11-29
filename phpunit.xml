@@ -15,5 +15,11 @@
       <directory>tests/Unit</directory>
     </testsuite>
 
+    <!-- 今回追加：「integration」（結合テスト）グループ。MySQLが必要なテストをここに分ける -->
+    <testsuite name="integration">
+      <!-- このグループに含めるテストの置き場所 -->
+      <directory>tests/Integration</directory>
+    </testsuite>
+
   </testsuites>
 </phpunit>
