@@ -17,6 +17,6 @@ jobs:
     # この仕事の手順（上から順に実行される）
     steps:
       # 手順1：リポジトリのコードを作業用パソコンに取り込む
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # 手順2：画面に「Hello, CI!」と表示する
       - run: echo "Hello, CI!"
