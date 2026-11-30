@@ -92,7 +92,7 @@ jobs:
       # ※pathの中（|の中）にはコメントを書けないので、説明は上にまとめている
       - name: 結果の保存
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-results
           path: |
