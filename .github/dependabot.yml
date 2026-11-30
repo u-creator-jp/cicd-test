@@ -1,0 +1,24 @@
+# Dependabot の設定ファイル
+# 「どの部品を、どのくらいの頻度で、更新確認するか」を指定する
+version: 2   # 設定ファイルの書式のバージョン（2と書く決まり）
+updates:
+  # ---------- PHPのライブラリ（Composer） ----------
+  - package-ecosystem: "composer"   # 対象：composer.json に書かれた部品
+    directory: "/"                  # composer.json があるフォルダ（ルート）
+    schedule:
+      interval: "weekly"            # 週に1回、更新を確認する
+    open-pull-requests-limit: 3     # 同時に開いておくPRの上限
+
+  # ---------- JavaScriptのライブラリ（npm） ----------
+  - package-ecosystem: "npm"        # 対象：package.json に書かれた部品
+    directory: "/"                  # package.json があるフォルダ（ルート）
+    schedule:
+      interval: "weekly"            # 週に1回、更新を確認する
+    open-pull-requests-limit: 3     # 同時に開いておくPRの上限
+
+  # ---------- GitHub Actions（ワークフローで使う部品） ----------
+  - package-ecosystem: "github-actions"  # 対象：.github/workflows 内の uses: で指定した部品
+    directory: "/"                       # ワークフローは、ルートを指定すれば自動で探される
+    schedule:
+      interval: "weekly"                 # 週に1回、更新を確認する
+    open-pull-requests-limit: 3          # 同時に開いておくPRの上限
